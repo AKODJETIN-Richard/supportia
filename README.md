@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SupportIA
 
-## Getting Started
+Assistant IA de service client pour NovaShop, une boutique fictive au Bénin. Il répond aux questions des clients uniquement à partir de la base de connaissances officielle de la boutique, sans hallucination.
 
-First, run the development server:
+## Fonctionnalités
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Base de connaissances structurée en sections : livraison, paiement, retours, garantie, suivi, horaires, annulation, stock
+- Recherche RAG par mots-clés : chaque section est notée selon la question, les 3 meilleures sont envoyées à l'IA
+- Réponse uniquement à partir des sections trouvées, avec les sources affichées sous chaque réponse
+- Transfert à un conseiller humain si l'information n'est pas dans la base, au lieu d'inventer
+- Questions suggérées pour guider le client
+- Interface de chat avec bulles client et assistant
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- React, Next.js, TypeScript
+- Tailwind CSS
+- react-markdown pour l'affichage des réponses
+- API Groq, modèle openai/gpt-oss-120b
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Sécurité
 
-## Learn More
+- La clé API reste côté serveur dans .env.local
+- Elle n'est jamais exposée dans le navigateur
+- Les fichiers .env sont ignorés par Git
 
-To learn more about Next.js, take a look at the following resources:
+## Lancer en local
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    npm install
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Créer un fichier .env.local avec GROQ_API_KEY=ta_cle_groq, puis :
 
-## Deploy on Vercel
+    npm run dev
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Ouvrir http://localhost:3000
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Limites connues
+
+- La recherche RAG utilise les mots-clés, pas encore les embeddings
+- La base de connaissances est un fichier TypeScript, pas encore une base de données
+- Pas encore d'historique de conversation côté serveur
