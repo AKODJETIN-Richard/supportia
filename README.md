@@ -1,5 +1,7 @@
 # SupportIA
 
+Démo en ligne : https://supportia-three.vercel.app
+
 Assistant IA de service client pour NovaShop, une boutique fictive au Bénin. Il répond aux questions des clients uniquement à partir de la base de connaissances officielle de la boutique, sans hallucination.
 
 ## Fonctionnalités
